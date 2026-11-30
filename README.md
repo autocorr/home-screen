@@ -8,6 +8,14 @@ Sections can be collapsed by tapping their heading, and reordered or hidden with
 
 - **Clocks**: Mountain Time, UTC, and local apparent sidereal time at the VLA, plus MJD.
 - **World time**: Japan, Germany, India (offset shown relative to MT).
+- **Time zone converter**: a time in one zone shown in another, UTC → Mountain Time by
+  default. Zones can be typed as a city (`Tokyo`, `São Paulo`, `Green Bank`), a zone name or
+  abbreviation (`America/Denver`, `MT`, `CET`, `JST`), a UTC offset (`+5:30`, `UTC-7`),
+  `UTC`, or `local`. Abbreviations name the region's zone, so `EST` in July gives EDT;
+  ambiguous ones are read as `IST` = India and `CST` = US Central. The time can be blank
+  (now, ticking), `14:30`, `2:30pm`, `noon`, `tomorrow 9am`, `12/1 18:00`, `Dec 1 9am`
+  or `2026-12-01 09:00`; times skipped or repeated by a DST change are noted. The two zones
+  are remembered in this browser. Extra city names live in `CITIES` in `site/js/tz.js`.
 - **Sky at the VLA**: table (El, Az, HA, Sun separation, next rise/set), polar sky view,
   and elevation/azimuth vs time for 3C48, 3C84, 3C138, 3C147, 3C286, Sun and Moon over ±12 h.
 - **Satellites**: passes of CelesTrak's ~150 brightest satellites, trimmed by
@@ -74,6 +82,8 @@ site/
   js/moon.js          moon section: phase, rise/transit/set, events, 7-day calendar and chart
   js/weather.js       Open-Meteo fetch + localStorage cache + charts
   js/clocks.js        MT/UTC/LST and world clocks
+  js/tz.js            time zone converter logic, no DOM: zone names/cities/offsets, time parsing, DST
+  js/tzconv.js        time zone converter section
   js/links.js         links section
   js/calc.js          calculator section: transcript, keyboard, history (loads js/calc/ on first use)
   js/calc/            calculator engine, no DOM: parse.js (Python subset + ->), values.js (types,
@@ -501,6 +511,7 @@ uv run tests/browser_check.py                     # Playwright Firefox (Gecko): 
 uv run tests/browser_check.py --engine chromium   # same checks in Chromium
 uv run tests/firefox_selenium_check.py            # your installed Firefox via geckodriver
 node tests/calc_check.mjs                         # calculator engine (no browser)
+node tests/tz_check.mjs                           # time zone converter logic (no browser)
 node tests/tle_policy_check.mjs                   # CelesTrak usage-policy handling (no network)
 node tests/clutter_check.mjs                      # radar clutter correction and map (no network)
 ```

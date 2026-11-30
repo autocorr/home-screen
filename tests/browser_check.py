@@ -371,9 +371,32 @@ with sync_playwright() as p:
             sw = pg.evaluate("document.documentElement.scrollWidth")
             check("calculator: no horizontal page scroll", sw <= w, f"scrollWidth {sw}")
 
+            # Time zone converter: UTC -> MT by default, live; then a typed time and city.
+            check("tz converter: UTC to MT by default", pg.inner_text("#tzc-from-label") == "UTC"
+                  and pg.inner_text("#tzc-to-label").upper() == "MT · DENVER", pg.inner_text("#tzc-to-label"))
+            check("tz converter: shows now", pg.inner_text("#tzc-from-time")[:5] == pg.inner_text("#clk-utc")[:5],
+                  pg.inner_text("#tzc-from-time"))
+            pg.fill("#tzc-from", "Tokyo"); pg.fill("#tzc-when", "2026-11-30 09:00")
+            check("tz converter: Tokyo 09:00 -> MT 17:00 the day before",
+                  pg.inner_text("#tzc-to-time") == "17:00" and "Sun Nov 29" in pg.inner_text("#tzc-to-sub")
+                  and "MST" in pg.inner_text("#tzc-to-sub") and "previous day" in pg.inner_text("#tzc-note"),
+                  f'{pg.inner_text("#tzc-to-time")} {pg.inner_text("#tzc-to-sub")} / {pg.inner_text("#tzc-note")}')
+            pg.fill("#tzc-from", "UTC+5:30"); pg.fill("#tzc-to", "utc"); pg.fill("#tzc-when", "noon")
+            check("tz converter: offsets and UTC", pg.inner_text("#tzc-to-time") == "06:30", pg.inner_text("#tzc-to-time"))
+            pg.fill("#tzc-to", "Atlantis")
+            check("tz converter: unknown zone flagged", pg.get_attribute("#tzc-to", "aria-invalid") == "true"
+                  and "Unknown zone" in pg.inner_text("#tzc-note"), pg.inner_text("#tzc-note"))
+            pg.fill("#tzc-to", "MT"); pg.click("#tzc-swap")
+            check("tz converter: swap", pg.input_value("#tzc-from") == "MT" and pg.input_value("#tzc-to") == "UTC+5:30")
+            pg.reload(); pg.wait_for_timeout(500)
+            check("tz converter: zones remembered", pg.input_value("#tzc-from") == "MT", pg.input_value("#tzc-from"))
+            pg.fill("#tzc-from", "UTC"); pg.fill("#tzc-to", "MT")
+            sw = pg.evaluate("document.documentElement.scrollWidth")
+            check("tz converter: no horizontal page scroll", sw <= w, f"scrollWidth {sw}")
+
             # Every section collapses (catches ID rules overriding the collapse rule).
             bad = []
-            for sec in ["clocks", "world", "sky", "sats", "moon", "weather", "precip", "calc", "links"]:
+            for sec in ["clocks", "world", "tzconv", "sky", "sats", "moon", "weather", "precip", "calc", "links"]:
                 tog = pg.locator(f'[data-section="{sec}"] .section-toggle')
                 tog.scroll_into_view_if_needed(); tog.click()
                 if pg.locator(f'[data-section="{sec}"] .section-body').is_visible(): bad.append(sec)

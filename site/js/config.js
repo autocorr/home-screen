@@ -132,6 +132,10 @@ export const WORLD_CLOCKS = [
   { label: 'India', tz: 'Asia/Kolkata' },
 ];
 
+// Time zone converter (site/js/tzconv.js, read by site/js/tz.js): the zones shown until
+// the user types others (those are remembered in the browser).
+export const TZ_CONVERTER = { from: 'UTC', to: 'MT' };
+
 // Links section. Placeholders: replace with real links.
 // `group` is optional; links with the same group are listed together.
 export const LINKS = [
@@ -144,6 +148,7 @@ export const LINKS = [
 export const SECTIONS = [
   { id: 'clocks', label: 'Clocks (MT / UTC / LST)' },
   { id: 'world', label: 'World time' },
+  { id: 'tzconv', label: 'Time zone converter' },
   { id: 'sky', label: 'Sky at the VLA' },
   { id: 'sats', label: 'Satellites' },
   { id: 'moon', label: 'Moon' },
