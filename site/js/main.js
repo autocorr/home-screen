@@ -5,6 +5,7 @@ import { initSats, rerender as rerenderSats } from './sats.js';
 import { initMoon, rerender as rerenderMoon } from './moon.js';
 import { initWeather, rerender as rerenderWeather } from './weather.js';
 import { initLinks } from './links.js';
+import { initTzConv } from './tzconv.js';
 import { initCalc } from './calc.js';
 import { initPrecip, rerender as rerenderPrecip } from './precip.js';
 import { initStorageSettings } from './storage.js';
@@ -24,6 +25,7 @@ const rerenderCharts = () => { rerenderSky(); rerenderSats(); rerenderMoon(); re
 safe('settings', () => initSettings(rerenderCharts));
 safe('location', () => initLocation($('settings')));
 safe('clocks', () => initClocks($('clocks'), $('world')));
+safe('tzconv', () => initTzConv($('tzconv')));
 safe('sky', () => initSky($('sky')));
 safe('sats', () => initSats($('sats')));
 safe('moon', () => initMoon($('moon')));

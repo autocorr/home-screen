@@ -55,6 +55,38 @@
     <div id="world-clocks" class="section-body clocks"></div>
   </section>
 
+  <section id="tzconv" data-section="tzconv" class="panel" aria-labelledby="tzc-h">
+    <header class="section-head">
+      <h2 id="tzc-h"><button class="section-toggle" aria-expanded="true" aria-controls="tzc-body">Time zone converter</button></h2>
+    </header>
+    <div class="section-body" id="tzc-body">
+      <div class="tzc-form">
+        <label class="tzc-field tzc-when"><span class="tzc-name">Time</span>
+          <input id="tzc-when" type="text" placeholder="now · 14:30, 2pm, tomorrow 9am, 12/1 18:00" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="tzc-note"></label>
+        <button type="button" class="btn tzc-now" id="tzc-now" title="Convert the current time">Now</button>
+        <label class="tzc-field tzc-from"><span class="tzc-name">From</span>
+          <input id="tzc-from" type="text" list="tzc-zones" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" title="A city, a zone name (America/Denver, MT, CET), a UTC offset (+5:30, UTC−7), UTC or local"></label>
+        <button type="button" class="icon-btn tzc-swap" id="tzc-swap" aria-label="Swap From and To" title="Swap From and To">⇄</button>
+        <label class="tzc-field tzc-to"><span class="tzc-name">To</span>
+          <input id="tzc-to" type="text" list="tzc-zones" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" title="A city, a zone name (America/Denver, MT, CET), a UTC offset (+5:30, UTC−7), UTC or local"></label>
+        <datalist id="tzc-zones"></datalist>
+      </div>
+      <div class="clocks tzc-out">
+        <div class="clock">
+          <div class="clock-label" id="tzc-from-label">From</div>
+          <div class="clock-time" id="tzc-from-time">--:--</div>
+          <div class="clock-sub" id="tzc-from-sub"></div>
+        </div>
+        <div class="clock">
+          <div class="clock-label" id="tzc-to-label">To</div>
+          <div class="clock-time" id="tzc-to-time">--:--</div>
+          <div class="clock-sub" id="tzc-to-sub"></div>
+        </div>
+      </div>
+      <p id="tzc-note" class="note" aria-live="polite"></p>
+    </div>
+  </section>
+
   <section id="sky" data-section="sky" class="panel" aria-labelledby="sky-h">
     <header class="section-head">
       <h2 id="sky-h"><button class="section-toggle" aria-expanded="true" aria-controls="sky-body">Sky at the VLA</button></h2>
