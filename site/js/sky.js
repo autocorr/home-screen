@@ -200,9 +200,10 @@ function updateTable() {
 
 // ---------- polar ----------
 const SIZE = 400, C = SIZE / 2, R = 180;
+// Sky-view orientation (looking up): N at top, E on the left, W on the right.
 const xy = (el, az) => {
   const r = R * (90 - Math.max(el, 0)) / 90, a = az * Math.PI / 180;
-  return [C + r * Math.sin(a), C - r * Math.cos(a)];
+  return [C - r * Math.sin(a), C - r * Math.cos(a)];
 };
 
 function pathFor(tr, i0, i1) {
