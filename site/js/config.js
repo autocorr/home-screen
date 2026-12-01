@@ -149,6 +149,7 @@ export const SECTIONS = [
   { id: 'clocks', label: 'Clocks (MT / UTC / LST)' },
   { id: 'world', label: 'World time' },
   { id: 'tzconv', label: 'Time zone converter' },
+  { id: 'mjdconv', label: 'MJD converter' },
   { id: 'sky', label: 'Sky at the VLA' },
   { id: 'sats', label: 'Satellites' },
   { id: 'moon', label: 'Moon' },

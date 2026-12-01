@@ -16,6 +16,10 @@ Sections can be collapsed by tapping their heading, and reordered or hidden with
   (now, ticking), `14:30`, `2:30pm`, `noon`, `tomorrow 9am`, `12/1 18:00`, `Dec 1 9am`
   or `2026-12-01 09:00`; times skipped or repeated by a DST change are noted. The two zones
   are remembered in this browser. Extra city names live in `CITIES` in `site/js/tz.js`.
+- **MJD converter**: MJD, UTC and Mountain Time side by side; typing in any one fills in the
+  other two (current time, ticking, until you type). MJD can be typed as `61375.25`,
+  `MJD 61375.25` or a JD (`JD 2461375.75`, or any number over 2,400,000); UTC and MT take the
+  same time forms as the time zone converter. Also shows JD, day of year and MST/MDT.
 - **Sky at the VLA**: table (El, Az, HA, Sun separation, next rise/set), polar sky view,
   and elevation/azimuth vs time for 3C48, 3C84, 3C138, 3C147, 3C286, Sun and Moon over ±12 h.
 - **Satellites**: passes of CelesTrak's ~150 brightest satellites, trimmed by
@@ -84,6 +88,8 @@ site/
   js/clocks.js        MT/UTC/LST and world clocks
   js/tz.js            time zone converter logic, no DOM: zone names/cities/offsets, time parsing, DST
   js/tzconv.js        time zone converter section
+  js/mjd.js           MJD/JD conversions and MJD parsing, no DOM
+  js/mjdconv.js       MJD converter section
   js/links.js         links section
   js/calc.js          calculator section: transcript, keyboard, history (loads js/calc/ on first use)
   js/calc/            calculator engine, no DOM: parse.js (Python subset + ->), values.js (types,
@@ -512,6 +518,7 @@ uv run tests/browser_check.py --engine chromium   # same checks in Chromium
 uv run tests/firefox_selenium_check.py            # your installed Firefox via geckodriver
 node tests/calc_check.mjs                         # calculator engine (no browser)
 node tests/tz_check.mjs                           # time zone converter logic (no browser)
+node tests/mjd_check.mjs                          # MJD converter logic (no browser)
 node tests/tle_policy_check.mjs                   # CelesTrak usage-policy handling (no network)
 node tests/clutter_check.mjs                      # radar clutter correction and map (no network)
 ```
