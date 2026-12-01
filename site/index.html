@@ -87,6 +87,27 @@
     </div>
   </section>
 
+  <section id="mjdconv" data-section="mjdconv" class="panel" aria-labelledby="mjdc-h">
+    <header class="section-head">
+      <h2 id="mjdc-h"><button class="section-toggle" aria-expanded="true" aria-controls="mjdc-body">MJD converter</button></h2>
+    </header>
+    <div class="section-body" id="mjdc-body">
+      <div class="mjdc-form">
+        <label class="tzc-field"><span class="tzc-name">MJD</span>
+          <input id="mjdc-mjd" type="text" inputmode="decimal" placeholder="61375.5 or JD 2461376" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-describedby="mjdc-mjd-sub mjdc-note">
+          <span class="clock-sub" id="mjdc-mjd-sub"></span></label>
+        <label class="tzc-field"><span class="tzc-name">UTC</span>
+          <input id="mjdc-utc" type="text" placeholder="2026-12-01 09:00, 14:30, tomorrow 9am" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="mjdc-utc-sub mjdc-note">
+          <span class="clock-sub" id="mjdc-utc-sub"></span></label>
+        <label class="tzc-field"><span class="tzc-name">Mountain Time</span>
+          <input id="mjdc-mt" type="text" placeholder="2026-12-01 02:00, 2pm, Dec 1 9am" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="mjdc-mt-sub mjdc-note">
+          <span class="clock-sub" id="mjdc-mt-sub"></span></label>
+        <button type="button" class="btn mjdc-now" id="mjdc-now" title="Show the current time">Now</button>
+      </div>
+      <p id="mjdc-note" class="note" aria-live="polite"></p>
+    </div>
+  </section>
+
   <section id="sky" data-section="sky" class="panel" aria-labelledby="sky-h">
     <header class="section-head">
       <h2 id="sky-h"><button class="section-toggle" aria-expanded="true" aria-controls="sky-body">Sky at the VLA</button></h2>

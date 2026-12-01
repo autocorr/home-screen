@@ -394,9 +394,32 @@ with sync_playwright() as p:
             sw = pg.evaluate("document.documentElement.scrollWidth")
             check("tz converter: no horizontal page scroll", sw <= w, f"scrollWidth {sw}")
 
+            # MJD converter: now by default; typing in any field fills in the other two.
+            check("mjd converter: shows now", pg.input_value("#mjdc-utc")[11:16] == pg.inner_text("#clk-utc")[:5]
+                  and pg.input_value("#mjdc-mjd")[:5] == pg.inner_text("#clk-mjd")[4:9],
+                  f'{pg.input_value("#mjdc-utc")} / {pg.input_value("#mjdc-mjd")}')
+            pg.fill("#mjdc-mjd", "61375.5")
+            check("mjd converter: MJD -> UTC and MT", pg.input_value("#mjdc-utc") == "2026-12-01 12:00:00"
+                  and pg.input_value("#mjdc-mt") == "2026-12-01 05:00:00" and "MST" in pg.inner_text("#mjdc-mt-sub")
+                  and "JD 2461376.00000" in pg.inner_text("#mjdc-mjd-sub"),
+                  f'{pg.input_value("#mjdc-utc")} / {pg.input_value("#mjdc-mt")} / {pg.inner_text("#mjdc-mjd-sub")}')
+            pg.fill("#mjdc-mt", "2026-07-04 12:00")
+            check("mjd converter: MT (MDT) -> MJD", pg.input_value("#mjdc-mjd") == "61225.75000"
+                  and pg.input_value("#mjdc-utc") == "2026-07-04 18:00:00", pg.input_value("#mjdc-mjd"))
+            pg.fill("#mjdc-utc", "2000-01-01 12:00")
+            check("mjd converter: UTC -> MJD", pg.input_value("#mjdc-mjd") == "51544.50000", pg.input_value("#mjdc-mjd"))
+            pg.fill("#mjdc-mjd", "pizza")
+            check("mjd converter: bad MJD flagged", pg.get_attribute("#mjdc-mjd", "aria-invalid") == "true"
+                  and "MJD" in pg.inner_text("#mjdc-note") and pg.input_value("#mjdc-utc") == "", pg.inner_text("#mjdc-note"))
+            pg.click("#mjdc-now")
+            check("mjd converter: Now", pg.input_value("#mjdc-mjd").startswith(pg.inner_text("#clk-mjd")[4:9])
+                  and pg.get_attribute("#mjdc-mjd", "aria-invalid") == "false", pg.input_value("#mjdc-mjd"))
+            sw = pg.evaluate("document.documentElement.scrollWidth")
+            check("mjd converter: no horizontal page scroll", sw <= w, f"scrollWidth {sw}")
+
             # Every section collapses (catches ID rules overriding the collapse rule).
             bad = []
-            for sec in ["clocks", "world", "tzconv", "sky", "sats", "moon", "weather", "precip", "calc", "links"]:
+            for sec in ["clocks", "world", "tzconv", "mjdconv", "sky", "sats", "moon", "weather", "precip", "calc", "links"]:
                 tog = pg.locator(f'[data-section="{sec}"] .section-toggle')
                 tog.scroll_into_view_if_needed(); tog.click()
                 if pg.locator(f'[data-section="{sec}"] .section-body').is_visible(): bad.append(sec)
